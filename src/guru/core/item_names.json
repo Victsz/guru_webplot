@@ -1,0 +1,872 @@
+{
+  "每股收入": {
+    "name": "Revenue Per Share",
+    "desc_EN": "Revenue generated per outstanding share of the company's stock.",
+    "desc_CN": "公司每股股票产生的收入",
+    "equation": "Revenue / Weighted Average Shares Outstanding"
+  },
+  "每股税息折旧及摊销前利润": {
+    "name": "EBITDA Per Share",
+    "desc_EN": "Earnings before interest, taxes, depreciation and amortization per share.",
+    "desc_CN": "每股税息折旧及摊销前利润",
+    "equation": "EBITDA / Weighted Average Shares Outstanding"
+  },
+  "每股息税前利润": {
+    "name": "EBIT Per Share",
+    "desc_EN": "Earnings before interest and taxes per share.",
+    "desc_CN": "每股息税前利润",
+    "equation": "EBIT / Weighted Average Shares Outstanding"
+  },
+  "稀释每股收益": {
+    "name": "Diluted EPS",
+    "desc_EN": "Earnings per share calculated using fully diluted shares outstanding.",
+    "desc_CN": "考虑潜在稀释股份后的每股收益",
+    "equation": "(Net Income - Preferred Dividends) / Diluted Weighted Average Shares Outstanding"
+  },
+  "持续经营每股收益": {
+    "name": "EPS from Continuing Operations",
+    "desc_EN": "Earnings per share from continuing business operations.",
+    "desc_CN": "持续经营业务产生的每股收益",
+    "equation": "(Net Income from Continuing Operations - Preferred Dividends) / Weighted Average Shares Outstanding"
+  },
+  "BuffettOwnerEarnings": {
+    "name": "Owner Earnings",
+    "desc_EN": "Warren Buffett's measure of owner earnings: net income + depreciation - capital expenditures.",
+    "desc_CN": "巴菲特所有者收益：净利润+折旧-资本支出",
+    "equation": "Net Income + Depreciation - Capital Expenditures"
+  },
+  "每股自由现金流": {
+    "name": "Free Cash Flow Per Share",
+    "desc_EN": "Free cash flow generated per outstanding share.",
+    "desc_CN": "每股自由现金流",
+    "equation": "Free Cash Flow / Weighted Average Shares Outstanding"
+  },
+  "每股经营现金流": {
+    "name": "Operating Cash Flow Per Share",
+    "desc_EN": "Cash flow from operations per outstanding share.",
+    "desc_CN": "每股经营现金流",
+    "equation": "Operating Cash Flow / Weighted Average Shares Outstanding"
+  },
+  "每股现金": {
+    "name": "Cash Per Share",
+    "desc_EN": "Cash and cash equivalents per outstanding share.",
+    "desc_CN": "每股现金及现金等价物",
+    "equation": "(Cash + Cash Equivalents) / Shares Outstanding"
+  },
+  "每股股息": {
+    "name": "Dividend Per Share",
+    "desc_EN": "Dividends paid per outstanding share.",
+    "desc_CN": "每股股息",
+    "equation": "Total Dividends / Shares Outstanding"
+  },
+  "每股账面价值": {
+    "name": "Book Value Per Share",
+    "desc_EN": "Book value of equity per outstanding share.",
+    "desc_CN": "每股账面价值",
+    "equation": "Total Equity / Shares Outstanding"
+  },
+  "每股有形账面价值": {
+    "name": "Tangible Book Value Per Share",
+    "desc_EN": "Tangible book value of equity per outstanding share.",
+    "desc_CN": "每股有形账面价值",
+    "equation": "(Total Equity - Intangible Assets) / Shares Outstanding"
+  },
+  "每股总债务": {
+    "name": "Debt Per Share",
+    "desc_EN": "Total debt per outstanding share.",
+    "desc_CN": "每股总债务",
+    "equation": "Total Debt / Shares Outstanding"
+  },
+  "月末股价": {
+    "name": "Month-End Stock Price",
+    "desc_EN": "Closing stock price at the end of the month.",
+    "desc_CN": "月末收盘股价",
+    "equation": null
+  },
+  "ROE": {
+    "name": "Return on Equity",
+    "desc_EN": "Net income divided by shareholders' equity.",
+    "desc_CN": "净资产收益率",
+    "equation": "Net Income / Average Shareholders' Equity"
+  },
+  "股本回报率 ROE ％／市净率": {
+    "name": "ROE / Price-to-Book",
+    "desc_EN": "Return on equity divided by price-to-book ratio.",
+    "desc_CN": "净资产收益率与市净率之比",
+    "equation": "ROE / (Market Price per Share / Book Value per Share)"
+  },
+  "资产收益率 ROA ％": {
+    "name": "Return on Assets",
+    "desc_EN": "Net income divided by total assets.",
+    "desc_CN": "总资产收益率",
+    "equation": "Net Income / Average Total Assets"
+  },
+  "有形股本回报率 ％": {
+    "name": "Return on Tangible Equity",
+    "desc_EN": "Net income divided by tangible equity.",
+    "desc_CN": "有形净资产收益率",
+    "equation": "Net Income / Average Tangible Equity"
+  },
+  "有形资产收益率 ％": {
+    "name": "Return on Tangible Assets",
+    "desc_EN": "Net income divided by tangible assets.",
+    "desc_CN": "有形资产收益率",
+    "equation": "Net Income / Average Tangible Assets"
+  },
+  "乔尔·格林布拉特资本回报率 ％": {
+    "name": "Joel Greenblatt Return on Capital",
+    "desc_EN": "EBIT divided by tangible capital employed.",
+    "desc_CN": "乔尔·格林布拉特资本回报率",
+    "equation": "EBIT / (Net Working Capital + Net Fixed Assets)"
+  },
+  "ROCE": {
+    "name": "Return on Capital Employed",
+    "desc_EN": "Measures a company's profitability and the efficiency with which its capital is employed.",
+    "desc_CN": "衡量公司盈利能力和资本使用效率",
+    "equation": "EBIT / (Total Assets - Current Liabilities)"
+  },
+  "5年留存收益回报率 RORE %": {
+    "name": "5-Year RORE %",
+    "desc_EN": "Return on Retained Earnings measures how effectively a company reinvests its earnings.",
+    "desc_CN": "5年留存收益回报率衡量公司再投资效率",
+    "equation": "(Current EPS - EPS 5 Years Ago) / EPS 5 Years Ago"
+  },
+  "资本回报率 ％": {
+    "name": "Return on Capital %",
+    "desc_EN": "Measures the return that an investment generates for capital contributors.",
+    "desc_CN": "衡量投资为资本贡献者带来的回报",
+    "equation": "EBIT / (Total Assets - Current Liabilities)"
+  },
+  "加权平均资本成本 WACC ％": {
+    "name": "Weighted Average Cost of Capital",
+    "desc_EN": "Average rate of return required by all of a company's investors.",
+    "desc_CN": "公司所有投资者要求的平均回报率",
+    "equation": "(E/V * Re) + (D/V * Rd * (1 - Tc))"
+  },
+  "实际借款利率 ％": {
+    "name": "Effective Interest Rate %",
+    "desc_EN": "Actual interest rate on loans after accounting for fees and other costs.",
+    "desc_CN": "考虑费用和其他成本后的实际借款利率",
+    "equation": null
+  },
+  "毛利率 ％": {
+    "name": "Gross Margin %",
+    "desc_EN": "Percentage of revenue remaining after deducting cost of goods sold.",
+    "desc_CN": "收入扣除销售成本后的百分比",
+    "equation": "(Revenue - Cost of Goods Sold) / Revenue"
+  },
+  "营业利润率 ％": {
+    "name": "Operating Margin %",
+    "desc_EN": "Percentage of revenue remaining after deducting operating expenses.",
+    "desc_CN": "收入扣除营业费用后的百分比",
+    "equation": "Operating Income / Revenue"
+  },
+  "NetMargin": {
+    "name": "Net Profit Margin",
+    "desc_EN": "Percentage of revenue remaining after all expenses and taxes.",
+    "desc_CN": "扣除所有费用和税款后的收入百分比",
+    "equation": "Net Income / Revenue"
+  },
+  "税息折旧及摊销前利润率 ％": {
+    "name": "EBITDA Margin %",
+    "desc_EN": "EBITDA as a percentage of revenue.",
+    "desc_CN": "税息折旧及摊销前利润占收入的百分比",
+    "equation": "EBITDA / Revenue"
+  },
+  "FCF_Margin": {
+    "name": "Free Cash Flow Margin",
+    "desc_EN": "Free cash flow as a percentage of revenue.",
+    "desc_CN": "自由现金流占收入的百分比",
+    "equation": "Free Cash Flow / Revenue"
+  },
+  "债务股本比率": {
+    "name": "Debt-to-Equity Ratio",
+    "desc_EN": "Measures a company's financial leverage by comparing total liabilities to shareholders' equity.",
+    "desc_CN": "通过比较总负债与股东权益来衡量财务杠杆",
+    "equation": "Total Debt / Total Equity"
+  },
+  "股东权益比率": {
+    "name": "Equity Ratio",
+    "desc_EN": "Measures the proportion of assets financed by shareholders' equity.",
+    "desc_CN": "衡量股东权益融资的资产比例",
+    "equation": "Total Equity / Total Assets"
+  },
+  "资产有息负债率": {
+    "name": "Interest-Bearing Debt to Assets",
+    "desc_EN": "Measures the percentage of assets financed by interest-bearing debt.",
+    "desc_CN": "衡量有息负债融资的资产比例",
+    "equation": "Interest-Bearing Debt / Total Assets"
+  },
+  "资产负债率": {
+    "name": "Debt Ratio",
+    "desc_EN": "Measures the proportion of assets financed by debt.",
+    "desc_CN": "衡量债务融资的资产比例",
+    "equation": "Total Debt / Total Assets"
+  },
+  "毛利润／总资产 ％": {
+    "name": "Gross Profit to Assets %",
+    "desc_EN": "Measures how efficiently assets generate gross profit.",
+    "desc_CN": "衡量资产产生毛利润的效率",
+    "equation": "Gross Profit / Total Assets"
+  },
+  "Degree of Financial Leverage": {
+    "name": "Degree of Financial Leverage",
+    "desc_EN": "Measures the sensitivity of EPS to changes in EBIT.",
+    "desc_CN": "衡量每股收益对息税前利润变化的敏感度",
+    "equation": "% Change in EPS / % Change in EBIT"
+  },
+  "资产周转率": {
+    "name": "Asset Turnover",
+    "desc_EN": "Measures a company's efficiency in using its assets to generate sales.",
+    "desc_CN": "衡量公司利用资产产生销售的效率",
+    "equation": "Revenue / Average Total Assets"
+  },
+  "股息支付率": {
+    "name": "Dividend Payout Ratio",
+    "desc_EN": "Percentage of earnings paid out as dividends to shareholders.",
+    "desc_CN": "作为股息支付给股东的收益百分比",
+    "equation": "Dividends / Net Income"
+  },
+  "应收账款周转天数": {
+    "name": "Days Sales Outstanding",
+    "desc_EN": "Average number of days to collect payment after a sale.",
+    "desc_CN": "销售后收取款项的平均天数",
+    "equation": "(Accounts Receivable / Revenue) * 365"
+  },
+  "应付账款周转天数": {
+    "name": "Days Payable Outstanding",
+    "desc_EN": "Average number of days to pay suppliers.",
+    "desc_CN": "支付供应商款项的平均天数",
+    "equation": "(Accounts Payable / Cost of Goods Sold) * 365"
+  },
+  "存货周转天数": {
+    "name": "Days Inventory Outstanding",
+    "desc_EN": "Average number of days inventory is held before being sold.",
+    "desc_CN": "存货在被出售前持有的平均天数",
+    "equation": "(Average Inventory / Cost of Goods Sold) * 365"
+  },
+  "现金循环周期": {
+    "name": "Cash Conversion Cycle",
+    "desc_EN": "Measures how long it takes to convert inventory into cash.",
+    "desc_CN": "衡量将存货转换为现金所需的时间",
+    "equation": "Days Inventory Outstanding + Days Sales Outstanding - Days Payable Outstanding"
+  },
+  "存货周转率": {
+    "name": "Inventory Turnover",
+    "desc_EN": "Number of times inventory is sold and replaced in a period.",
+    "desc_CN": "一定时期内存货销售和更换的次数",
+    "equation": "Cost of Goods Sold / Average Inventory"
+  },
+  "营业成本／收入 ％": {
+    "name": "Cost of Revenue %",
+    "desc_EN": "Cost of revenue as a percentage of total revenue.",
+    "desc_CN": "营业成本占总收入的百分比",
+    "equation": "Cost of Revenue / Revenue"
+  },
+  "存货／收入": {
+    "name": "Inventory to Revenue",
+    "desc_EN": "Measures how much inventory is needed to support sales.",
+    "desc_CN": "衡量支持销售所需的存货量",
+    "equation": "Inventory / Revenue"
+  },
+  "资本开支／收入": {
+    "name": "Capex to Revenue",
+    "desc_EN": "Capital expenditures as a percentage of revenue.",
+    "desc_CN": "资本支出占收入的百分比",
+    "equation": "Capital Expenditures / Revenue"
+  },
+  "资本开支／营业利润": {
+    "name": "Capex to Operating Income",
+    "desc_EN": "Capital expenditures as a percentage of operating income.",
+    "desc_CN": "资本支出占营业利润的百分比",
+    "equation": "Capital Expenditures / Operating Income"
+  },
+  "资本开支／经营现金流": {
+    "name": "Capex to Operating Cash Flow",
+    "desc_EN": "Capital expenditures as a percentage of operating cash flow.",
+    "desc_CN": "资本支出占经营现金流的百分比",
+    "equation": "Capital Expenditures / Operating Cash Flow"
+  },
+  "营业收入": {
+    "name": "Revenue",
+    "desc_EN": "Total amount of money received by the company for goods sold or services provided.",
+    "desc_CN": "公司销售商品或提供服务获得的总金额",
+    "equation": null
+  },
+  "营业成本": {
+    "name": "Cost of Revenue",
+    "desc_EN": "Direct costs attributable to the production of goods sold or services provided.",
+    "desc_CN": "与生产销售商品或提供服务直接相关的成本",
+    "equation": null
+  },
+  "GrossProfit": {
+    "name": "Gross Profit",
+    "desc_EN": "Revenue minus cost of goods sold.",
+    "desc_CN": "收入减去销售成本",
+    "equation": "Revenue - Cost of Goods Sold"
+  },
+  "销售及行政开支": {
+    "name": "Selling, General & Administrative Expenses",
+    "desc_EN": "All direct and indirect selling expenses and all general and administrative expenses.",
+    "desc_CN": "所有直接和间接销售费用以及一般行政费用",
+    "equation": null
+  },
+  "研发费用": {
+    "name": "Research & Development Expenses",
+    "desc_EN": "Costs associated with research and development activities.",
+    "desc_CN": "与研发活动相关的成本",
+    "equation": null
+  },
+  "其他营业成本": {
+    "name": "Other Operating Expenses",
+    "desc_EN": "Other expenses related to normal business operations.",
+    "desc_CN": "与正常业务运营相关的其他费用",
+    "equation": null
+  },
+  "总营业成本": {
+    "name": "Total Operating Costs",
+    "desc_EN": "Sum of all operating expenses including cost of revenue, SG&A, R&D, etc.",
+    "desc_CN": "包括销售成本、销售管理费用、研发费用等在内的所有营业成本总和",
+    "equation": "Cost of Revenue + SG&A + R&D + Other Operating Expenses"
+  },
+  "营业利润": {
+    "name": "Operating Income",
+    "desc_EN": "Profit from normal business operations before interest and taxes.",
+    "desc_CN": "扣除利息和税款前的正常业务运营利润",
+    "equation": "Gross Profit - Operating Expenses"
+  },
+  "利息收入": {
+    "name": "Interest Income",
+    "desc_EN": "Income earned from interest-bearing assets.",
+    "desc_CN": "从生息资产中获得的收入",
+    "equation": null
+  },
+  "利息支出": {
+    "name": "Interest Expense",
+    "desc_EN": "Cost of borrowing funds.",
+    "desc_CN": "借款成本",
+    "equation": null
+  },
+  "净利息收入": {
+    "name": "Net Interest Income",
+    "desc_EN": "Difference between interest income and interest expense.",
+    "desc_CN": "利息收入与利息支出之差",
+    "equation": "Interest Income - Interest Expense"
+  },
+  "其他收入（支出）": {
+    "name": "Other Income (Expense)",
+    "desc_EN": "Income or expenses from non-operating activities.",
+    "desc_CN": "非营业活动产生的收入或支出",
+    "equation": null
+  },
+  "利润总额": {
+    "name": "Pretax Income",
+    "desc_EN": "Total income before taxes and other deductions.",
+    "desc_CN": "税前利润总额",
+    "equation": "Operating Income + Non-Operating Income - Non-Operating Expenses"
+  },
+  "所得税费用": {
+    "name": "Income Tax Expense",
+    "desc_EN": "Taxes owed based on taxable income.",
+    "desc_CN": "基于应纳税所得额的所得税费用",
+    "equation": "Pretax Income * Tax Rate"
+  },
+  "税率 ％": {
+    "name": "Tax Rate %",
+    "desc_EN": "Effective tax rate applied to pretax income.",
+    "desc_CN": "适用于税前利润的有效税率",
+    "equation": "Income Tax Expense / Pretax Income"
+  },
+  "其他净利润（亏损）": {
+    "name": "Other Net Income (Loss)",
+    "desc_EN": "Income or loss from non-core business activities.",
+    "desc_CN": "非核心业务活动产生的净收益或亏损",
+    "equation": null
+  },
+  "NetIncome": {
+    "name": "Net Income",
+    "desc_EN": "Total profit after all expenses and taxes.",
+    "desc_CN": "扣除所有费用和税款后的净利润",
+    "equation": "Pretax Income - Income Tax Expense"
+  },
+  "持续经营净利润": {
+    "name": "Net Income from Continuing Operations",
+    "desc_EN": "Net income from ongoing business activities.",
+    "desc_CN": "持续经营业务产生的净利润",
+    "equation": "Income from Continuing Operations - Taxes"
+  },
+  "终止经营净利润": {
+    "name": "Net Income from Discontinued Operations",
+    "desc_EN": "Net income from business segments that have been or will be discontinued.",
+    "desc_CN": "已终止或将要终止的业务部门产生的净利润",
+    "equation": null
+  },
+  "其他收入（少数股东权益）": {
+    "name": "Other Income (Minority Interest)",
+    "desc_EN": "Income attributable to minority shareholders.",
+    "desc_CN": "归属于少数股东的收入",
+    "equation": null
+  },
+  "归属于母公司股东的净利润": {
+    "name": "Net Income Attributable to Parent",
+    "desc_EN": "Net income attributable to the parent company's shareholders.",
+    "desc_CN": "归属于母公司股东的净利润",
+    "equation": "Net Income - Minority Interest"
+  },
+  "PreferredStockDividend": {
+    "name": "Preferred Dividends",
+    "desc_EN": "Dividends paid to preferred stockholders.",
+    "desc_CN": "支付给优先股股东的股息",
+    "equation": null
+  },
+  "基本每股收益": {
+    "name": "Basic EPS",
+    "desc_EN": "Earnings per share calculated using basic shares outstanding.",
+    "desc_CN": "使用基本流通股数计算的每股收益",
+    "equation": "(Net Income - Preferred Dividends) / Weighted Average Shares Outstanding"
+  },
+  "发行在外的稀释性潜在普通股平均股数": {
+    "name": "Diluted Weighted Average Shares",
+    "desc_EN": "Average number of shares outstanding including potential dilutive securities.",
+    "desc_CN": "包括潜在稀释证券在内的平均流通股数",
+    "equation": null
+  },
+  "EBIT": {
+    "name": "Earnings Before Interest and Taxes",
+    "desc_EN": "Operating income before interest and taxes.",
+    "desc_CN": "扣除利息和税款前的营业利润",
+    "equation": "Revenue - Operating Expenses"
+  },
+  "折旧、损耗和摊销": {
+    "name": "Depreciation, Depletion and Amortization",
+    "desc_EN": "Non-cash expenses that reduce the value of assets over time.",
+    "desc_CN": "随时间推移减少资产价值的非现金费用",
+    "equation": null
+  },
+  "税息折旧及摊销前利润": {
+    "name": "EBITDA",
+    "desc_EN": "Earnings before interest, taxes, depreciation and amortization.",
+    "desc_CN": "扣除利息、税款、折旧和摊销前的利润",
+    "equation": "EBIT + Depreciation + Amortization"
+  },
+  "货币资金和现金等价物": {
+    "name": "Cash and Cash Equivalents",
+    "desc_EN": "Highly liquid assets that can be readily converted to cash.",
+    "desc_CN": "可以随时转换为现金的高流动性资产",
+    "equation": null
+  },
+  "短期证券": {
+    "name": "Short-Term Investments",
+    "desc_EN": "Marketable securities that can be converted to cash within one year.",
+    "desc_CN": "一年内可转换为现金的有价证券",
+    "equation": null
+  },
+  "货币资金、现金等价物、及短期证券": {
+    "name": "Cash, Cash Equivalents and Short-Term Investments",
+    "desc_EN": "Total liquid assets including cash, equivalents and short-term securities.",
+    "desc_CN": "包括现金、等价物和短期证券在内的总流动资产",
+    "equation": "Cash + Cash Equivalents + Short-Term Investments"
+  },
+  "应收账款": {
+    "name": "Accounts Receivable",
+    "desc_EN": "Amounts owed to the company by customers for goods or services delivered.",
+    "desc_CN": "客户因已交付商品或服务而欠公司的金额",
+    "equation": null
+  },
+  "应收票据": {
+    "name": "Notes Receivable",
+    "desc_EN": "Formal promissory notes owed to the company.",
+    "desc_CN": "欠公司的正式本票",
+    "equation": null
+  },
+  "应收贷款": {
+    "name": "Loans Receivable",
+    "desc_EN": "Amounts owed to the company from loans made to customers or other entities.",
+    "desc_CN": "公司向客户或其他实体发放贷款而产生的应收款项",
+    "equation": null
+  },
+  "其他流动应收款项": {
+    "name": "Other Current Receivables",
+    "desc_EN": "Other short-term amounts owed to the company.",
+    "desc_CN": "其他短期应收款项",
+    "equation": null
+  },
+  "应收账款总额": {
+    "name": "Total Accounts Receivable",
+    "desc_EN": "Sum of all amounts owed to the company from customers.",
+    "desc_CN": "客户欠公司的所有应收款项总额",
+    "equation": "Accounts Receivable + Notes Receivable + Loans Receivable"
+  },
+  "原材料": {
+    "name": "Raw Materials",
+    "desc_EN": "Basic materials used in the production process.",
+    "desc_CN": "生产过程中使用的基本材料",
+    "equation": null
+  },
+  "在产品": {
+    "name": "Work in Process",
+    "desc_EN": "Goods in the process of being manufactured but not yet completed.",
+    "desc_CN": "正在制造但尚未完成的商品",
+    "equation": null
+  },
+  "存货调整": {
+    "name": "Inventory Adjustment",
+    "desc_EN": "Changes to inventory value due to write-downs or other adjustments.",
+    "desc_CN": "由于减值或其他调整导致的存货价值变化",
+    "equation": null
+  },
+  "库存商品": {
+    "name": "Finished Goods",
+    "desc_EN": "Completed products ready for sale.",
+    "desc_CN": "准备销售的成品",
+    "equation": null
+  },
+  "其他存货": {
+    "name": "Other Inventory",
+    "desc_EN": "Inventory items not classified as raw materials, work in process or finished goods.",
+    "desc_CN": "未归类为原材料、在产品或成品的存货项目",
+    "equation": null
+  },
+  "Inventory": {
+    "name": "Inventory",
+    "desc_EN": "Total value of goods held for sale or in production.",
+    "desc_CN": "为销售或生产持有的商品总价值",
+    "equation": "Raw Materials + Work in Process + Finished Goods + Other Inventory"
+  },
+  "其他流动资产": {
+    "name": "Other Current Assets",
+    "desc_EN": "Short-term assets not classified elsewhere.",
+    "desc_CN": "未归类到其他项目的短期资产",
+    "equation": null
+  },
+  "TotalCurrentAssets": {
+    "name": "Total Current Assets",
+    "desc_EN": "Sum of all assets expected to be converted to cash within one year.",
+    "desc_CN": "预计一年内转换为现金的所有资产总和",
+    "equation": "Cash + Accounts Receivable + Inventory + Other Current Assets"
+  },
+  "非流动投资": {
+    "name": "Non-Current Investments",
+    "desc_EN": "Long-term investments not expected to be liquidated within one year.",
+    "desc_CN": "预计一年内不会变现的长期投资",
+    "equation": null
+  },
+  "土地": {
+    "name": "Land",
+    "desc_EN": "Value of land owned by the company.",
+    "desc_CN": "公司拥有的土地价值",
+    "equation": null
+  },
+  "房屋及建筑物修缮": {
+    "name": "Buildings and Improvements",
+    "desc_EN": "Value of buildings and permanent improvements to land.",
+    "desc_CN": "建筑物及土地永久性改良的价值",
+    "equation": null
+  },
+  "机器、家具和设备": {
+    "name": "Machinery, Furniture and Equipment",
+    "desc_EN": "Value of machinery, furniture and equipment used in operations.",
+    "desc_CN": "用于运营的机器、家具和设备价值",
+    "equation": null
+  },
+  "在建工程": {
+    "name": "Construction in Progress",
+    "desc_EN": "Costs of construction projects not yet completed.",
+    "desc_CN": "尚未完成的建筑项目成本",
+    "equation": null
+  },
+  "其他固定资产、无形资产和其他长期资产": {
+    "name": "Other Property, Plant and Equipment",
+    "desc_EN": "Other long-term tangible assets not classified elsewhere.",
+    "desc_CN": "未归类到其他项目的长期有形资产",
+    "equation": null
+  },
+  "固定资产、无形资产和其他长期资产总值": {
+    "name": "Gross Property, Plant and Equipment",
+    "desc_EN": "Total original cost of long-term tangible assets before depreciation.",
+    "desc_CN": "折旧前的长期有形资产原始总成本",
+    "equation": "Land + Buildings + Machinery + Construction in Progress + Other PPE"
+  },
+  "累计折旧": {
+    "name": "Accumulated Depreciation",
+    "desc_EN": "Total depreciation expense taken on assets over time.",
+    "desc_CN": "资产随时间累计计提的折旧总额",
+    "equation": null
+  },
+  "固定资产、无形资产和其他长期资产净额": {
+    "name": "Net Property, Plant and Equipment",
+    "desc_EN": "Value of long-term tangible assets after depreciation.",
+    "desc_CN": "折旧后的长期有形资产净值",
+    "equation": "Gross PPE - Accumulated Depreciation"
+  },
+  "无形资产": {
+    "name": "Intangible Assets",
+    "desc_EN": "Non-physical assets with value, such as patents, trademarks and copyrights.",
+    "desc_CN": "具有价值的非实物资产，如专利、商标和版权",
+    "equation": null
+  },
+  "Goodwill": {
+    "name": "Goodwill",
+    "desc_EN": "Premium paid over fair market value in an acquisition.",
+    "desc_CN": "收购中支付的超过公允市场价值的溢价",
+    "equation": null
+  },
+  "其他非流动资产": {
+    "name": "Other Non-Current Assets",
+    "desc_EN": "Long-term assets not classified elsewhere.",
+    "desc_CN": "未归类到其他项目的长期资产",
+    "equation": null
+  },
+  "非流动资产合计": {
+    "name": "Total Non-Current Assets",
+    "desc_EN": "Sum of all long-term assets.",
+    "desc_CN": "所有长期资产的总和",
+    "equation": "Net PPE + Intangible Assets + Goodwill + Other Non-Current Assets"
+  },
+  "TotalAssets": {
+    "name": "Total Assets",
+    "desc_EN": "Sum of all assets owned by the company.",
+    "desc_CN": "公司拥有的所有资产总和",
+    "equation": "Total Current Assets + Total Non-Current Assets"
+  },
+  "应付账款": {
+    "name": "Accounts Payable",
+    "desc_EN": "Amounts owed by the company to suppliers for goods or services received.",
+    "desc_CN": "公司因收到商品或服务而欠供应商的金额",
+    "equation": null
+  },
+  "应交税费": {
+    "name": "Taxes Payable",
+    "desc_EN": "Taxes owed but not yet paid.",
+    "desc_CN": "应付但尚未支付的税款",
+    "equation": null
+  },
+  "其他应付账款": {
+    "name": "Other Payables",
+    "desc_EN": "Other amounts owed by the company.",
+    "desc_CN": "公司应付的其他款项",
+    "equation": null
+  },
+  "应交税费和其他应付款": {
+    "name": "Taxes and Other Payables",
+    "desc_EN": "Combined amount of taxes and other amounts owed by the company.",
+    "desc_CN": "公司应付的税款和其他款项的合计金额",
+    "equation": "Taxes Payable + Other Payables"
+  },
+  "应付票据及应付账款、应交税费和其他应付款": {
+    "name": "Notes and Accounts Payable, Taxes and Other Payables",
+    "desc_EN": "Total short-term obligations including trade payables, taxes and other liabilities.",
+    "desc_CN": "包括应付账款、税款和其他负债在内的短期债务总额",
+    "equation": "Accounts Payable + Notes Payable + Taxes and Other Payables"
+  },
+  "短期借款": {
+    "name": "Short-Term Debt",
+    "desc_EN": "Debt obligations due within one year.",
+    "desc_CN": "一年内到期的债务",
+    "equation": null
+  },
+  "短期资本化租赁债务": {
+    "name": "Short-Term Capital Lease Obligations",
+    "desc_EN": "Current portion of capital lease liabilities.",
+    "desc_CN": "资本租赁负债的流动部分",
+    "equation": null
+  },
+  "短期借款和资本化租赁债务": {
+    "name": "Short-Term Debt and Capital Lease Obligations",
+    "desc_EN": "Combined short-term debt and capital lease obligations.",
+    "desc_CN": "短期借款和资本租赁债务的合计",
+    "equation": "Short-Term Debt + Short-Term Capital Lease Obligations"
+  },
+  "流动递延收益负债": {
+    "name": "Current Deferred Revenue",
+    "desc_EN": "Payments received in advance for goods or services to be delivered within one year.",
+    "desc_CN": "为将在一年内交付的商品或服务预先收到的款项",
+    "equation": null
+  },
+  "流动递延所得税负债": {
+    "name": "Current Deferred Tax Liabilities",
+    "desc_EN": "Taxes deferred to future periods that are expected to be paid within one year.",
+    "desc_CN": "递延到未来期间但预计在一年内支付的税款",
+    "equation": null
+  },
+  "流动递延所得税和收益负债": {
+    "name": "Current Deferred Tax and Revenue Liabilities",
+    "desc_EN": "Combined current deferred tax and revenue liabilities.",
+    "desc_CN": "流动递延所得税和收益负债的合计",
+    "equation": "Current Deferred Tax Liabilities + Current Deferred Revenue"
+  },
+  "其他流动负债": {
+    "name": "Other Current Liabilities",
+    "desc_EN": "Other short-term obligations not classified elsewhere.",
+    "desc_CN": "未归类到其他项目的短期债务",
+    "equation": null
+  },
+  "TotalCurrentLiabilities": {
+    "name": "Total Current Liabilities",
+    "desc_EN": "Sum of all obligations due within one year.",
+    "desc_CN": "一年内到期的所有债务总和",
+    "equation": "Accounts Payable + Short-Term Debt + Current Deferred Liabilities + Other Current Liabilities"
+  },
+  "长期借款": {
+    "name": "Long-Term Debt",
+    "desc_EN": "Debt obligations due after one year.",
+    "desc_CN": "一年后到期的债务",
+    "equation": null
+  },
+  "长期资本租赁负债": {
+    "name": "Long-Term Capital Lease Obligations",
+    "desc_EN": "Non-current portion of capital lease liabilities.",
+    "desc_CN": "资本租赁负债的非流动部分",
+    "equation": null
+  },
+  "长期借款和资本化租赁债务": {
+    "name": "Long-Term Debt and Capital Lease Obligations",
+    "desc_EN": "Combined long-term debt and capital lease obligations.",
+    "desc_CN": "长期借款和资本租赁债务的合计",
+    "equation": "Long-Term Debt + Long-Term Capital Lease Obligations"
+  },
+  "非流动递延负债": {
+    "name": "Non-Current Deferred Liabilities",
+    "desc_EN": "Liabilities deferred to periods beyond one year.",
+    "desc_CN": "递延到一年后期间的负债",
+    "equation": null
+  },
+  "非流动负债合计": {
+    "name": "Total Non-Current Liabilities",
+    "desc_EN": "Sum of all long-term liabilities.",
+    "desc_CN": "所有长期负债的总和",
+    "equation": "Long-Term Debt + Long-Term Capital Lease Obligations + Non-Current Deferred Liabilities"
+  },
+  "负债合计": {
+    "name": "Total Liabilities",
+    "desc_EN": "Sum of all liabilities.",
+    "desc_CN": "所有负债的总和",
+    "equation": "Total Current Liabilities + Total Non-Current Liabilities"
+  },
+  "资本公积": {
+    "name": "Additional Paid-In Capital",
+    "desc_EN": "Capital contributed by shareholders in excess of par value.",
+    "desc_CN": "股东投入的超过面值的资本",
+    "equation": null
+  },
+  "库存股": {
+    "name": "Treasury Stock",
+    "desc_EN": "Company's own stock that has been repurchased.",
+    "desc_CN": "公司回购的自己股票",
+    "equation": null
+  },
+  "累计其他综合收益（亏损）": {
+    "name": "Accumulated Other Comprehensive Income (Loss)",
+    "desc_EN": "Gains and losses not included in net income.",
+    "desc_CN": "未包含在净利润中的收益和亏损",
+    "equation": null
+  },
+  "留存收益": {
+    "name": "Retained Earnings",
+    "desc_EN": "Cumulative net income retained in the business.",
+    "desc_CN": "保留在企业中的累计净利润",
+    "equation": "Beginning Retained Earnings + Net Income - Dividends"
+  },
+  "所有者权益合计": {
+    "name": "Total Shareholders' Equity",
+    "desc_EN": "Sum of all equity accounts.",
+    "desc_CN": "所有权益账户的总和",
+    "equation": "Common Stock + Additional Paid-In Capital + Retained Earnings + Other Comprehensive Income - Treasury Stock"
+  },
+  "负债和所有者权益总计": {
+    "name": "Total Liabilities and Shareholders' Equity",
+    "desc_EN": "Sum of all liabilities and equity.",
+    "desc_CN": "所有负债和权益的总和",
+    "equation": "Total Liabilities + Total Shareholders' Equity"
+  },
+  "经营活动产生的现金流量净额": {
+    "name": "Net Cash Provided by Operating Activities",
+    "desc_EN": "Cash generated from core business operations.",
+    "desc_CN": "核心业务运营产生的现金",
+    "equation": "Net Income + Non-Cash Expenses - Changes in Working Capital"
+  },
+  "投资活动产生的现金流量净额": {
+    "name": "Net Cash Used in Investing Activities",
+    "desc_EN": "Cash used for investments in long-term assets.",
+    "desc_CN": "用于长期资产投资的现金",
+    "equation": "Capital Expenditures + Acquisitions - Proceeds from Asset Sales"
+  },
+  "筹资活动产生的现金流量净额": {
+    "name": "Net Cash Provided by Financing Activities",
+    "desc_EN": "Cash from issuing debt or equity, less repayments.",
+    "desc_CN": "通过发行债务或股权获得的现金，减去偿还金额",
+    "equation": "Proceeds from Debt/Equity Issuance - Debt Repayments - Dividends Paid"
+  },
+  "现金及现金等价物净额": {
+    "name": "Net Change in Cash and Cash Equivalents",
+    "desc_EN": "Total change in cash position.",
+    "desc_CN": "现金状况的总变化",
+    "equation": "Operating Cash Flow + Investing Cash Flow + Financing Cash Flow"
+  },
+  "期初现金及现金等价物余额": {
+    "name": "Beginning Cash and Cash Equivalents",
+    "desc_EN": "Cash balance at start of period.",
+    "desc_CN": "期初现金余额",
+    "equation": null
+  },
+  "期末现金及现金等价物余额": {
+    "name": "Ending Cash and Cash Equivalents",
+    "desc_EN": "Cash balance at end of period.",
+    "desc_CN": "期末现金余额",
+    "equation": "Beginning Cash + Net Change in Cash"
+  },
+  "汇率变动对现金及现金等价物的影响": {
+    "name": "Effect of Exchange Rate Changes on Cash",
+    "desc_EN": "Impact of currency fluctuations on cash balances.",
+    "desc_CN": "汇率变动对现金余额的影响",
+    "equation": null
+  },
+  "资产减值费用": {
+    "name": "Asset Impairment Charges",
+    "desc_EN": "Reduction in carrying value of impaired assets.",
+    "desc_CN": "减值资产账面价值的减少",
+    "equation": null
+  },
+  "经营性应收项目变动": {
+    "name": "Changes in Operating Receivables",
+    "desc_EN": "Increase or decrease in accounts receivable from operations.",
+    "desc_CN": "运营产生的应收账款的增减",
+    "equation": "Ending Receivables - Beginning Receivables"
+  },
+  "经营性应付项目变动": {
+    "name": "Changes in Operating Payables",
+    "desc_EN": "Increase or decrease in accounts payable from operations.",
+    "desc_CN": "运营产生的应付账款的增减",
+    "equation": "Ending Payables - Beginning Payables"
+  },
+  "营运资金变动": {
+    "name": "Changes in Working Capital",
+    "desc_EN": "Net change in current assets minus current liabilities.",
+    "desc_CN": "流动资产减去流动负债的净变化",
+    "equation": "(Ending Current Assets - Ending Current Liabilities) - (Beginning Current Assets - Beginning Current Liabilities)"
+  },
+  "存货变动": {
+    "name": "Changes in Inventory",
+    "desc_EN": "Increase or decrease in inventory levels.",
+    "desc_CN": "存货水平的增减",
+    "equation": "Ending Inventory - Beginning Inventory"
+  },
+  "应付票据及应付账款、应交税费和其他应付款变动": {
+    "name": "Changes in Notes and Accounts Payable, Taxes and Other Payables",
+    "desc_EN": "Increase or decrease in trade payables and other current liabilities.",
+    "desc_CN": "应付账款和其他流动负债的增减",
+    "equation": "Ending Payables - Beginning Payables"
+  },
+  "预付资产变动": {
+    "name": "Changes in Prepaid Assets",
+    "desc_EN": "Increase or decrease in prepaid expenses and other current assets.",
+    "desc_CN": "预付费用和其他流动资产的增减",
+    "equation": "Ending Prepaids - Beginning Prepaids"
+  },
+  "其他经营性资产和负债变动": {
+    "name": "Changes in Other Operating Assets and Liabilities",
+    "desc_EN": "Net change in other operating working capital accounts.",
+    "desc_CN": "其他运营资金账户的净变化",
+    "equation": null
+  }
+}
