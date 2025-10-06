@@ -224,24 +224,6 @@ def convert_xls_to_df(thirty_years_rpt:Path, ins_code:str) -> Tuple[pd.DataFrame
         assert len(select_cols) == 0,f"{select_cols} not in {y_a_df.columns}"
         
     return y_a_df,year_out_file
-# %%
-def test_get_report(): 
-    ins_code = "603295"   
-    re,p_f = get_latest_pickle(ins_code)
-    if re: 
-        res_df = pd.read_pickle(p_f)
-    all_items = list(res_df.index)
-    from guru.core.item_names import item_renames
-    missing = [item for item in all_items         if item not in item_renames]
-    len(missing) /  len(all_items)
-    items_file =  Path(".")/"item_names.md"
-    items_file.write_text("\n".join([f"{k}" for k in  missing]))
-    items_file.absolute()
-def test():
-    thirty_years_rpt = Path("/home/victor/workspace/GuruData/guru_data/603295_until_2025Mar.xlsx")
-    inst_code = "603295"
-    y_a_df,out_file = convert_xls_to_df(thirty_years_rpt=thirty_years_rpt,ins_code=inst_code)
-    
 
     
     
@@ -271,48 +253,62 @@ def process_guru_xls(ins_code:str):
     
     
     
-def load_ins_data(ins_code: str, force: bool = False) -> pd.DataFrame:
+def apply_item_renames(df: pd.DataFrame) -> pd.DataFrame:
+    """
+    应用项目重命名到DataFrame的列
+    
+    Args:
+        df: 要重命名的DataFrame
+        
+    Returns:
+        重命名后的DataFrame
+    """
+    # 创建重命名映射，只包含df中存在的列
+    rename_map = {col: item_renames[col] for col in df.index if col in item_renames}
+    
+    return df.rename(index=rename_map)
+
+
+def load_ins_data(ins_code: str, force: bool = False, rename: bool = True) -> Optional[pd.DataFrame]:
     """
     加载股票数据，支持优先从pickle文件加载
     
     Args:
         ins_code: 股票代码
         force: 是否强制从Excel重新处理数据
+        rename: 是否应用项目重命名
         
     Returns:
-        DataFrame: 股票数据
+        DataFrame: 股票数据，如果找不到数据则返回None
         
     Raises:
         FileNotFoundError: 如果找不到数据文件
     """
     ins_code = ins_code.upper()
+    result_df = None
     
     # 如果不强制重新处理，优先尝试从pickle文件加载
     if not force:
         success, pickle_path = get_latest_pickle(ins_code)
         if success:
             try:
-                df = pd.read_pickle(pickle_path)
-                return df
+                result_df = pd.read_pickle(pickle_path)
             except Exception as e:
                 print(f"警告: 无法读取pickle文件 {pickle_path}, 尝试重新处理Excel文件 - {e}")
     
     # 如果强制重新处理或pickle文件不可用，从Excel文件处理
-    try:
-        df, out_file = process_guru_xls(ins_code)
-        return df
-    except FileNotFoundError:
-        # 如果Excel文件也不存在，尝试最后的pickle文件
-        success, pickle_path = get_latest_pickle(ins_code)
-        if success:
-            try:
-                df = pd.read_pickle(pickle_path)
-                print(f"使用pickle文件: {pickle_path}")
-                return df
-            except Exception as e:
-                raise FileNotFoundError(f"无法加载股票 {ins_code} 的数据: {e}")
-        else:
-            raise FileNotFoundError(f"找不到股票 {ins_code} 的数据文件")
+    if result_df is None:
+        try:
+            result_df, out_file = process_guru_xls(ins_code)
+        except FileNotFoundError:
+            print(f"错误: 找不到股票 {ins_code} 的数据文件")
+            return None
+    
+    # 根据rename参数决定是否重命名
+    if rename and result_df is not None:
+        result_df = apply_item_renames(result_df)
+    
+    return result_df
    
    
    
@@ -388,4 +384,31 @@ def extract_ins_code(filename: str) -> Optional[str]:
     return None
 
 
+
 # %%
+def check_item_mapping_coverage(): 
+    ins_code = "PDD"   
+    res_df = load_ins_data(ins_code, force=True)
+    assert res_df is not None, f"No data found for {ins_code}"
+    res_df = apply_item_renames(res_df)
+    all_items = list(res_df.index)
+    # breakpoint()
+    from guru.core.item_names import all_unified_names
+    missing = [item for item in all_items if item not in all_unified_names]
+    missing_ratio = len(missing) /  len(all_items)
+    print(f"Missing ratio: {missing_ratio:.2%} = {len(missing)} / {len(all_items)}")
+    folder = Path(".")/"item_names_missing"
+    folder.mkdir(exist_ok=True)
+    items_file = folder/"item_names_missing.md"
+    items_file.write_text("\n".join([f"{k}" for k in  missing]))
+    return items_file.absolute()
+    """
+     python -c "
+import sys
+sys.path.append('src')
+from guru.core.guru_reader import check_item_mapping_coverage
+result = check_item_mapping_coverage()
+print(f'检查完成，缺失项目已保存到: {result}')
+"
+
+    """
