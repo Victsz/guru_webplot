@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>股票财务数据动态展示</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- 顶部输入区 -->
+        <header class="header">
+            <h1>股票财务数据动态展示</h1>
+            <div class="input-section">
+                <input type="text" id="stock-code" placeholder="输入股票代码（如：PDD）" value="PDD">
+                <button id="load-data">加载数据</button>
+            </div>
+        </header>
+
+        <!-- 加载状态 -->
+        <div id="loading" class="loading" style="display: none;">
+            <p>数据加载中...</p>
+        </div>
+
+        <!-- 错误信息 -->
+        <div id="error-message" class="error-message" style="display: none;"></div>
+
+        <!-- 主要内容区 -->
+        <main class="main-content" id="main-content" style="display: none;">
+            <!-- 图表区域 -->
+            <section class="chart-section">
+                <h2>图表展示</h2>
+                <div id="chart" class="chart-container"></div>
+            </section>
+
+            <!-- 表格区域 -->
+            <section class="table-section">
+                <h2>数据表格</h2>
+                <p style="color: #666; margin-bottom: 15px; font-size: 14px;">
+                    💡 提示：勾选左侧复选框可在图表中显示/隐藏对应指标
+                </p>
+                <div class="table-container">
+                    <table id="data-table" class="data-table">
+                        <thead id="table-head"></thead>
+                        <tbody id="table-body"></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
