@@ -4,6 +4,7 @@ class StockDataApp {
     constructor() {
         this.currentData = null;
         this.selectedIndicators = new Set();
+        this.startYear = null; // 选择的起始年份
         this.init();
     }
 
@@ -42,6 +43,12 @@ class StockDataApp {
                     this.deselectIndicator(indicator);
                 }
             }
+        });
+
+        // 年份范围选择
+        document.getElementById('year-range-select').addEventListener('change', (e) => {
+            this.startYear = e.target.value || null;
+            this.updateChart();
         });
     }
 
@@ -89,9 +96,24 @@ class StockDataApp {
     }
 
     renderApp() {
+        this.populateYearSelect();
         this.renderTable();
         this.renderChart();
         this.showMainContent();
+    }
+
+    populateYearSelect() {
+        const select = document.getElementById('year-range-select');
+        select.innerHTML = '<option value="">全部年份</option>';
+        
+        if (this.currentData && this.currentData.years) {
+            this.currentData.years.forEach(year => {
+                const option = document.createElement('option');
+                option.value = year;
+                option.textContent = year;
+                select.appendChild(option);
+            });
+        }
     }
 
     selectIndicator(indicator) {
@@ -106,6 +128,33 @@ class StockDataApp {
     deselectIndicator(indicator) {
         this.selectedIndicators.delete(indicator);
         this.updateChart();
+    }
+
+    filterChartDataByYear(startYear) {
+        if (!startYear || !this.currentData) {
+            return this.currentData; // 显示全部年份
+        }
+        
+        const startIndex = this.currentData.years.indexOf(startYear);
+        if (startIndex === -1) {
+            return this.currentData; // 年份不存在，显示全部
+        }
+        
+        // 过滤年份和对应数据
+        const filteredYears = this.currentData.years.slice(startIndex);
+        const filteredIndicators = {};
+        
+        Object.keys(this.currentData.indicators).forEach(indicator => {
+            filteredIndicators[indicator] =
+                this.currentData.indicators[indicator].slice(startIndex);
+        });
+        
+        return {
+            years: filteredYears,
+            indicators: filteredIndicators,
+            all_indicators: this.currentData.all_indicators,
+            default_indicators: this.currentData.default_indicators
+        };
     }
 
     renderTable() {
@@ -195,10 +244,20 @@ class StockDataApp {
             return;
         }
 
+        // 根据选择的起始年份过滤数据
+        const filteredData = this.filterChartDataByYear(this.startYear);
+
         const traces = Array.from(this.selectedIndicators).map(indicator => {
+            // 过滤掉null值，确保图表能正确显示
+            const data = filteredData.indicators[indicator];
+            const validData = data.map((value, index) => ({
+                x: filteredData.years[index],
+                y: value
+            })).filter(item => item.y !== null);
+            
             return {
-                x: this.currentData.years,
-                y: this.currentData.indicators[indicator],
+                x: validData.map(item => item.x),
+                y: validData.map(item => item.y),
                 type: 'scatter',
                 mode: 'lines+markers',
                 name: indicator,

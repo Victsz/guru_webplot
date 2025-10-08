@@ -33,7 +33,7 @@ DEFAULT_INDICATORS = [
     "RevenuePerShare",
     "EBITDAPerShare",
     "DilutedEPS",
-    "ROE",
+    # "ROE",
     "FreeCashFlowPerShare"
 ]
 
