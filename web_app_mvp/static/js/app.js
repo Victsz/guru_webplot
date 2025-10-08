@@ -1,9 +1,10 @@
-// 动态展示网页 - MVP版本前端JavaScript
+// 动态展示网页 - 图表区域控制版本前端JavaScript
 
 class StockDataApp {
     constructor() {
         this.currentData = null;
-        this.selectedIndicators = new Set();
+        this.charts = []; // 存储图表数据 [{id, name, indicators: Set()}]
+        this.nextChartId = 1;
         this.startYear = null; // 选择的起始年份
         this.init();
     }
@@ -33,23 +34,74 @@ class StockDataApp {
             }
         });
 
-        // 表格checkbox事件委托
-        document.getElementById('table-body').addEventListener('change', (e) => {
-            if (e.target.type === 'checkbox') {
-                const indicator = e.target.dataset.indicator;
-                if (e.target.checked) {
-                    this.selectIndicator(indicator);
-                } else {
-                    this.deselectIndicator(indicator);
-                }
-            }
-        });
-
         // 年份范围选择
         document.getElementById('year-range-select').addEventListener('change', (e) => {
             this.startYear = e.target.value || null;
-            this.updateChart();
+            this.updateAllCharts();
         });
+
+        // 图表容器事件委托
+        document.getElementById('charts-container').addEventListener('click', (e) => {
+            // 添加图表按钮
+            if (e.target.classList.contains('add-chart-btn')) {
+                this.addChart();
+            }
+            // 删除图表按钮
+            else if (e.target.classList.contains('delete-chart-btn')) {
+                const chartId = e.target.closest('.chart-item').dataset.chartId;
+                this.deleteChart(chartId);
+            }
+        });
+
+        // 搜索框事件委托
+        document.getElementById('charts-container').addEventListener('input', (e) => {
+            if (e.target.classList.contains('search-input')) {
+                const chartId = e.target.closest('.chart-item').dataset.chartId;
+                this.handleSearchInput(chartId, e.target.value);
+            }
+        });
+
+        // 搜索框选择事件
+        document.getElementById('charts-container').addEventListener('click', (e) => {
+            if (e.target.classList.contains('search-result-item')) {
+                const chartId = e.target.closest('.chart-item').dataset.chartId;
+                const indicator = e.target.dataset.indicator;
+                const chart = this.charts.find(chart => chart.id === chartId);
+                
+                // 智能切换：已添加则删除，未添加则添加
+                if (chart.indicators.has(indicator)) {
+                    this.removeIndicatorFromChart(chartId, indicator);
+                } else {
+                    this.addIndicatorToChart(chartId, indicator);
+                }
+                
+                // 清空搜索框和结果
+                const searchInput = e.target.closest('.chart-item').querySelector('.search-input');
+                searchInput.value = '';
+                this.hideSearchResults(chartId);
+            }
+        });
+
+        // 图表名称双击编辑
+        document.getElementById('charts-container').addEventListener('dblclick', (e) => {
+            if (e.target.classList.contains('chart-name')) {
+                this.editChartName(e.target);
+            }
+        });
+
+        // 图表名称编辑完成
+        document.getElementById('charts-container').addEventListener('keypress', (e) => {
+            if (e.target.classList.contains('chart-name-input') && e.key === 'Enter') {
+                this.finishChartNameEdit(e.target);
+            }
+        });
+
+        // 图表名称编辑失焦
+        document.getElementById('charts-container').addEventListener('blur', (e) => {
+            if (e.target.classList.contains('chart-name-input')) {
+                this.finishChartNameEdit(e.target);
+            }
+        }, true);
     }
 
     async loadData(stockCode) {
@@ -97,8 +149,8 @@ class StockDataApp {
 
     renderApp() {
         this.populateYearSelect();
+        this.renderCharts();
         this.renderTable();
-        this.renderChart();
         this.showMainContent();
     }
 
@@ -116,18 +168,173 @@ class StockDataApp {
         }
     }
 
-    selectIndicator(indicator) {
-        if (this.selectedIndicators.has(indicator)) {
-            return; // 已经选择过了
-        }
+    renderCharts() {
+        // 清空现有图表
+        this.charts = [];
+        const container = document.getElementById('charts-container');
+        container.innerHTML = '';
 
-        this.selectedIndicators.add(indicator);
-        this.updateChart();
+        // 创建第一个图表
+        this.addChart();
+
+        // 自动分配默认指标到第一个图表
+        if (this.currentData && this.currentData.default_indicators) {
+            const firstChart = this.charts[0];
+            this.currentData.default_indicators.forEach(indicator => {
+                this.addIndicatorToChart(firstChart.id, indicator);
+            });
+        }
     }
 
-    deselectIndicator(indicator) {
-        this.selectedIndicators.delete(indicator);
-        this.updateChart();
+    addChart() {
+        if (this.charts.length >= 5) {
+            alert('最多只能创建5个图表');
+            return;
+        }
+
+        const chartId = `chart-${this.nextChartId++}`;
+        const chartName = `图表${this.charts.length + 1}`;
+        
+        const chart = {
+            id: chartId,
+            name: chartName,
+            indicators: new Set()
+        };
+        
+        this.charts.push(chart);
+        this.renderChartItem(chart);
+        return chart;
+    }
+
+    renderChartItem(chart) {
+        const container = document.getElementById('charts-container');
+        
+        const chartItem = document.createElement('div');
+        chartItem.className = 'chart-item';
+        chartItem.dataset.chartId = chart.id;
+        
+        chartItem.innerHTML = `
+            <div class="chart-header">
+                <div class="chart-title">
+                    <span class="chart-name">${chart.name}</span>
+                    <input type="text" class="chart-name-input" value="${chart.name}" style="display: none;" maxlength="50">
+                </div>
+                <div class="chart-controls">
+                    <input type="text" class="search-input" placeholder="搜索指标...">
+                    <button class="delete-chart-btn" title="删除图表">×</button>
+                    <button class="add-chart-btn" title="添加图表">+</button>
+                </div>
+            </div>
+            <div class="search-results" style="display: none;"></div>
+            <div class="chart-container" id="${chart.id}-plot"></div>
+        `;
+        
+        container.appendChild(chartItem);
+        this.updateChartPlot(chart.id);
+    }
+
+    deleteChart(chartId) {
+        const chartIndex = this.charts.findIndex(chart => chart.id === chartId);
+        if (chartIndex === -1) return;
+
+        this.charts.splice(chartIndex, 1);
+        
+        // 移除DOM元素
+        const chartElement = document.querySelector(`[data-chart-id="${chartId}"]`);
+        if (chartElement) {
+            chartElement.remove();
+        }
+        
+        // 重新渲染表格以更新checkbox状态
+        this.renderTable();
+    }
+
+    handleSearchInput(chartId, searchText) {
+        if (!searchText.trim()) {
+            this.hideSearchResults(chartId);
+            return;
+        }
+
+        const results = this.searchIndicators(searchText);
+        this.showSearchResults(chartId, results);
+    }
+
+    searchIndicators(searchText) {
+        if (!this.currentData || !this.currentData.all_indicators) return [];
+        
+        const searchLower = searchText.toLowerCase();
+        return this.currentData.all_indicators.filter(indicator => 
+            indicator.toLowerCase().includes(searchLower)
+        ).slice(0, 5); // 最多显示5个结果
+    }
+
+    showSearchResults(chartId, results) {
+        const chartElement = document.querySelector(`[data-chart-id="${chartId}"]`);
+        const resultsContainer = chartElement.querySelector('.search-results');
+        const chart = this.charts.find(chart => chart.id === chartId);
+        
+        if (results.length === 0) {
+            resultsContainer.innerHTML = '<div class="search-result-item no-results">无匹配结果</div>';
+        } else {
+            resultsContainer.innerHTML = results.map(indicator => {
+                const isAdded = chart.indicators.has(indicator);
+                const statusIcon = isAdded ? '✓ ' : '';
+                const statusClass = isAdded ? 'search-result-added' : '';
+                return `<div class="search-result-item ${statusClass}" data-indicator="${indicator}">${statusIcon}${indicator}</div>`;
+            }).join('');
+        }
+        
+        resultsContainer.style.display = 'block';
+    }
+
+    hideSearchResults(chartId) {
+        const chartElement = document.querySelector(`[data-chart-id="${chartId}"]`);
+        const resultsContainer = chartElement.querySelector('.search-results');
+        resultsContainer.style.display = 'none';
+    }
+
+    addIndicatorToChart(chartId, indicator) {
+        const chart = this.charts.find(chart => chart.id === chartId);
+        if (!chart) return;
+
+        chart.indicators.add(indicator);
+        this.updateChartPlot(chartId);
+        this.renderTable(); // 更新表格中的checkbox状态
+    }
+
+    removeIndicatorFromChart(chartId, indicator) {
+        const chart = this.charts.find(chart => chart.id === chartId);
+        if (!chart) return;
+
+        chart.indicators.delete(indicator);
+        this.updateChartPlot(chartId);
+        this.renderTable(); // 更新表格中的checkbox状态
+    }
+
+    editChartName(nameElement) {
+        const input = nameElement.nextElementSibling;
+        nameElement.style.display = 'none';
+        input.style.display = 'inline-block';
+        input.focus();
+        input.select();
+    }
+
+    finishChartNameEdit(inputElement) {
+        const newName = inputElement.value.trim();
+        const nameElement = inputElement.previousElementSibling;
+        const chartId = inputElement.closest('.chart-item').dataset.chartId;
+        
+        if (newName) {
+            nameElement.textContent = newName;
+            // 更新charts数组中的名称
+            const chart = this.charts.find(chart => chart.id === chartId);
+            if (chart) {
+                chart.name = newName;
+            }
+        }
+        
+        nameElement.style.display = 'inline-block';
+        inputElement.style.display = 'none';
     }
 
     filterChartDataByYear(startYear) {
@@ -157,97 +364,33 @@ class StockDataApp {
         };
     }
 
-    renderTable() {
-        const tableHead = document.getElementById('table-head');
-        const tableBody = document.getElementById('table-body');
+    updateChartPlot(chartId) {
+        const chart = this.charts.find(chart => chart.id === chartId);
+        if (!chart || !this.currentData) return;
 
-        // 清空表格
-        tableHead.innerHTML = '';
-        tableBody.innerHTML = '';
+        const filteredData = this.filterChartDataByYear(this.startYear);
 
-        if (!this.currentData) return;
-
-        // 创建表头 - 转置后：第一列为"选择"，第二列为"指标名称"，后面为年份
-        const headerRow = document.createElement('tr');
-        
-        // 选择列表头
-        const selectHeader = document.createElement('th');
-        selectHeader.textContent = '选择';
-        headerRow.appendChild(selectHeader);
-        
-        // 指标名称表头
-        const indicatorHeader = document.createElement('th');
-        indicatorHeader.textContent = '指标名称';
-        headerRow.appendChild(indicatorHeader);
-        
-        // 年份列表头
-        this.currentData.years.forEach(year => {
-            const th = document.createElement('th');
-            th.textContent = year;
-            headerRow.appendChild(th);
-        });
-
-        tableHead.appendChild(headerRow);
-
-        // 创建表格内容 - 每行对应一个指标
-        this.currentData.all_indicators.forEach(indicator => {
-            const row = document.createElement('tr');
-            
-            // 选择列 - checkbox
-            const selectCell = document.createElement('td');
-            selectCell.className = 'checkbox-cell';
-            const checkbox = document.createElement('input');
-            checkbox.type = 'checkbox';
-            checkbox.dataset.indicator = indicator;
-            
-            // 默认勾选关键指标
-            if (this.currentData.default_indicators &&
-                this.currentData.default_indicators.includes(indicator)) {
-                checkbox.checked = true;
-                this.selectIndicator(indicator);
-            }
-            
-            selectCell.appendChild(checkbox);
-            row.appendChild(selectCell);
-            
-            // 指标名称列
-            const indicatorCell = document.createElement('td');
-            indicatorCell.textContent = indicator;
-            row.appendChild(indicatorCell);
-            
-            // 年份数据列
-            this.currentData.years.forEach((year, yearIndex) => {
-                const cell = document.createElement('td');
-                const value = this.currentData.indicators[indicator][yearIndex];
-                cell.textContent = this.formatValue(value);
-                // 如果是null值，添加特殊样式
-                if (value === null) {
-                    cell.style.color = '#999';
-                    cell.style.fontStyle = 'italic';
-                }
-                row.appendChild(cell);
-            });
-
-            tableBody.appendChild(row);
-        });
-    }
-
-    renderChart() {
-        // 初始显示默认指标
-        if (this.currentData && this.currentData.default_indicators) {
-            this.updateChart();
-        }
-    }
-
-    updateChart() {
-        if (!this.currentData || this.selectedIndicators.size === 0) {
+        if (chart.indicators.size === 0) {
+            // 空图表显示提示
+            const layout = {
+                title: chart.name,
+                xaxis: { title: '年份', type: 'category' },
+                yaxis: { title: '数值' },
+                annotations: [{
+                    text: '暂无数据，请在搜索框中添加指标',
+                    xref: 'paper',
+                    yref: 'paper',
+                    x: 0.5,
+                    y: 0.5,
+                    showarrow: false,
+                    font: { size: 16, color: '#999' }
+                }]
+            };
+            Plotly.newPlot(`${chartId}-plot`, [], layout, { responsive: true });
             return;
         }
 
-        // 根据选择的起始年份过滤数据
-        const filteredData = this.filterChartDataByYear(this.startYear);
-
-        const traces = Array.from(this.selectedIndicators).map(indicator => {
+        const traces = Array.from(chart.indicators).map(indicator => {
             // 过滤掉null值，确保图表能正确显示
             const data = filteredData.indicators[indicator];
             const validData = data.map((value, index) => ({
@@ -267,7 +410,7 @@ class StockDataApp {
         });
 
         const layout = {
-            title: '财务指标趋势图',
+            title: chart.name,
             xaxis: {
                 title: '年份',
                 type: 'category'
@@ -289,7 +432,86 @@ class StockDataApp {
             displayModeBar: true
         };
 
-        Plotly.newPlot('chart', traces, layout, config);
+        Plotly.newPlot(`${chartId}-plot`, traces, layout, config);
+    }
+
+    updateAllCharts() {
+        this.charts.forEach(chart => {
+            this.updateChartPlot(chart.id);
+        });
+    }
+
+    renderTable() {
+        const tableHead = document.getElementById('table-head');
+        const tableBody = document.getElementById('table-body');
+
+        // 清空表格
+        tableHead.innerHTML = '';
+        tableBody.innerHTML = '';
+
+        if (!this.currentData) return;
+
+        // 创建表头 - 转置后：第一列为"状态"，第二列为"指标名称"，后面为年份
+        const headerRow = document.createElement('tr');
+        
+        // 状态列表头
+        const statusHeader = document.createElement('th');
+        statusHeader.textContent = '状态';
+        headerRow.appendChild(statusHeader);
+        
+        // 指标名称表头
+        const indicatorHeader = document.createElement('th');
+        indicatorHeader.textContent = '指标名称';
+        headerRow.appendChild(indicatorHeader);
+        
+        // 年份列表头
+        this.currentData.years.forEach(year => {
+            const th = document.createElement('th');
+            th.textContent = year;
+            headerRow.appendChild(th);
+        });
+
+        tableHead.appendChild(headerRow);
+
+        // 创建表格内容 - 每行对应一个指标
+        this.currentData.all_indicators.forEach(indicator => {
+            const row = document.createElement('tr');
+            
+            // 状态列 - 只读checkbox
+            const statusCell = document.createElement('td');
+            statusCell.className = 'checkbox-cell';
+            const checkbox = document.createElement('input');
+            checkbox.type = 'checkbox';
+            checkbox.dataset.indicator = indicator;
+            checkbox.disabled = true; // 设置为只读
+            
+            // 检查指标是否在任何图表中
+            const isPlotted = this.charts.some(chart => chart.indicators.has(indicator));
+            checkbox.checked = isPlotted;
+            
+            statusCell.appendChild(checkbox);
+            row.appendChild(statusCell);
+            
+            // 指标名称列
+            const indicatorCell = document.createElement('td');
+            indicatorCell.textContent = indicator;
+            row.appendChild(indicatorCell);
+            
+            // 年份数据列
+            this.currentData.years.forEach((year, yearIndex) => {
+                const cell = document.createElement('td');
+                const value = this.currentData.indicators[indicator][yearIndex];
+                cell.textContent = this.formatValue(value);
+                // 如果是null值，添加特殊样式
+                if (value === null) {
+                    cell.style.color = '#999';
+                    cell.style.fontStyle = 'italic';
+                }
+                row.appendChild(cell);
+            });
+
+            tableBody.appendChild(row);
+        });
     }
 
     formatValue(value) {

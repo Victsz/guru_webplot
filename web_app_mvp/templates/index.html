@@ -34,14 +34,16 @@
             <!-- 图表区域 -->
             <section class="chart-section">
                 <h2>图表展示</h2>
-                <div id="chart" class="chart-container"></div>
+                <div id="charts-container" class="charts-container">
+                    <!-- 图表将通过JavaScript动态生成 -->
+                </div>
             </section>
 
             <!-- 表格区域 -->
             <section class="table-section">
                 <h2>数据表格</h2>
                 <p style="color: #666; margin-bottom: 15px; font-size: 14px;">
-                    💡 提示：勾选左侧复选框可在图表中显示/隐藏对应指标
+                    💡 提示：指标状态通过图表区域控制，左侧复选框仅显示是否被绘制
                 </p>
                 <div class="table-container">
                     <table id="data-table" class="data-table">

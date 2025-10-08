@@ -149,9 +149,152 @@ body {
 }
 
 /* 图表容器 */
+.charts-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.chart-item {
+    border: 1px solid #e1e8ed;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.chart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    background: #f8f9fa;
+    border-bottom: 1px solid #e1e8ed;
+}
+
+.chart-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.chart-name {
+    font-size: 18px;
+    font-weight: 600;
+    color: #2c3e50;
+    cursor: pointer;
+    padding: 5px 10px;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+}
+
+.chart-name:hover {
+    background-color: #e9ecef;
+}
+
+.chart-name-input {
+    font-size: 18px;
+    font-weight: 600;
+    color: #2c3e50;
+    border: 2px solid #3498db;
+    border-radius: 4px;
+    padding: 3px 8px;
+    width: 200px;
+}
+
+.chart-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.search-input {
+    padding: 8px 12px;
+    border: 2px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+    width: 200px;
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: #3498db;
+}
+
+.add-chart-btn, .delete-chart-btn {
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 4px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s;
+}
+
+.add-chart-btn {
+    background: #27ae60;
+    color: white;
+}
+
+.add-chart-btn:hover {
+    background: #219a52;
+}
+
+.delete-chart-btn {
+    background: #e74c3c;
+    color: white;
+}
+
+.delete-chart-btn:hover {
+    background: #c0392b;
+}
+
+.search-results {
+    background: white;
+    border: 1px solid #ddd;
+    border-top: none;
+    max-height: 200px;
+    overflow-y: auto;
+    z-index: 1000;
+}
+
+.search-result-item {
+    padding: 10px 15px;
+    cursor: pointer;
+    border-bottom: 1px solid #f0f0f0;
+    transition: background-color 0.2s;
+}
+
+.search-result-item:hover {
+    background-color: #f8f9fa;
+}
+
+.search-result-item.no-results {
+    color: #999;
+    font-style: italic;
+    cursor: default;
+}
+
+.search-result-item.no-results:hover {
+    background-color: white;
+}
+
+.search-result-item.search-result-added {
+    background-color: #e8f5e8;
+    color: #2e7d32;
+    font-weight: 500;
+}
+
+.search-result-item.search-result-added:hover {
+    background-color: #d4edda;
+}
+
 .chart-container {
     height: 400px;
     width: 100%;
+    padding: 15px;
 }
 
 /* 表格样式 */
@@ -200,12 +343,31 @@ body {
         align-items: stretch;
     }
     
-    #stock-code, #indicator-select, #load-data {
+    #stock-code, #year-range-select, #load-data {
         width: 100%;
         margin-bottom: 10px;
     }
     
+    .chart-header {
+        flex-direction: column;
+        gap: 10px;
+        align-items: stretch;
+    }
+    
+    .chart-controls {
+        justify-content: space-between;
+    }
+    
+    .search-input {
+        width: 100%;
+        flex: 1;
+    }
+    
     .chart-container {
         height: 300px;
+    }
+    
+    .chart-name-input {
+        width: 100%;
     }
 }
